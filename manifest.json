@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Gestantes – Pré-natal e-SUS PEC",
+  "short_name": "Gestantes PEC",
+  "version": "1.2.0",
+  "description": "Lista das gestantes da unidade com faltas, busca ativa, pedidos de kit e pendências do pré-natal, lendo as agendas do e-SUS PEC e avisando por notificação.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsHbUMVgoWtZjm7ZykIlWNNKXIuoYL1BEuPbQIWIzizj96JVofVTXIF5Lknn/rUgMvvPz76je8XnY3C9rAzRDk3qZltNt9jT/3+2Y0WuwI7xp8/i+9F2Kyi+dvVxkk+pumZ4BfLZ7CwvBbgZEO+Hmxuneah4wOOWR0FUR3pbxiWOYU32k83TXFbBr66QcvvOqm2H9NjrFG85MDalNPf9Q5XcU7wVeyzizttnk2VFTNFHkg8xI9LAe+v6DTGZSxbTSEaPfYTNnUrMAvw81le1GjIyOuX3OMd8Np+wL1FTU8ZV/gVIKOH8NfV6Dnb3iftrcYR/VD9nEJAUIhpqfaHKWdQIDAQAB",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "notifications",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://esuss.saosebastiao.sp.gov.br/*",
+    "http://esuss.saosebastiao.sp.gov.br/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://esuss.saosebastiao.sp.gov.br/*",
+        "http://esuss.saosebastiao.sp.gov.br/*"
+      ],
+      "js": ["pec/ponte.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://esuss.saosebastiao.sp.gov.br/*",
+        "http://esuss.saosebastiao.sp.gov.br/*"
+      ],
+      "js": ["comum.js", "pec/pec.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Abrir o painel das Gestantes",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

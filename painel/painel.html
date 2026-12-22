@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestantes – Pré-natal</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="logo">PN</span>
+      <div>
+        <h1>Gestantes – Pré-natal</h1>
+        <p><span id="nome-unidade">Faltas, busca ativa, kits e pendências</span> · <span id="versao-ext"></span></p>
+      </div>
+    </div>
+    <div class="acoes-topo">
+      <button class="btn pri" id="btn-nova" type="button">+ Gestante</button>
+      <button class="btn chip" id="btn-ler" type="button" title="Ler as agendas do pré-natal no PEC agora"><span class="bola" id="bola-leitura"></span><span id="texto-leitura">Ler o PEC</span></button>
+      <button class="btn" id="btn-pec" type="button">Conexão com o PEC</button>
+      <details class="mais" id="menu-mais">
+        <summary class="btn">Mais</summary>
+        <div class="menu">
+          <button type="button" id="btn-importar">Importar lista (Excel, CSV ou PEC)</button>
+          <button type="button" id="btn-exportar">Exportar planilha (Excel)</button>
+          <button type="button" id="btn-imprimir">Imprimir esta aba</button>
+          <button type="button" id="btn-config">Configurações (kits, avisos, mensagens)</button>
+          <button type="button" id="btn-teste-notif">Testar notificação</button>
+          <hr>
+          <button type="button" id="btn-backup">Fazer backup em arquivo</button>
+          <button type="button" id="btn-restaurar">Restaurar backup de arquivo</button>
+          <button type="button" id="btn-atualizacao">Atualização automática</button>
+        </div>
+      </details>
+      <input type="file" id="arquivo-backup" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <div class="faixa" id="faixa-atualizacao" hidden>
+    <span id="texto-atualizacao"></span>
+    <button class="btn pequeno" id="btn-faixa-atualizacao" type="button"></button>
+  </div>
+  <div class="faixa info" id="faixa-progresso" hidden>
+    <span id="texto-progresso">Lendo o PEC…</span>
+    <div class="barra"><div id="barra-progresso"></div></div>
+  </div>
+  <div class="faixa" id="faixa-aviso" hidden>
+    <span id="texto-aviso"></span>
+    <button class="btn pequeno" id="btn-faixa-aviso" type="button"></button>
+  </div>
+
+  <section class="resumo" id="resumo"></section>
+
+  <nav class="abas" id="abas">
+    <button type="button" data-aba="pendencias" class="ativa">Pendências <span id="n-pendencias">0</span></button>
+    <button type="button" data-aba="gestantes">Gestantes <span id="n-gestantes">0</span></button>
+    <button type="button" data-aba="busca">Busca ativa <span id="n-busca">0</span></button>
+    <button type="button" data-aba="kits">Kits <span id="n-kits">0</span></button>
+    <button type="button" data-aba="puerperas">Puérperas <span id="n-puerperas">0</span></button>
+    <button type="button" data-aba="encerradas">Encerradas <span id="n-encerradas">0</span></button>
+  </nav>
+
+  <div class="filtros" id="filtros">
+    <input type="search" id="f-busca" placeholder="Buscar por nome, telefone, CPF, CNS, ACS ou pendência">
+    <select id="f-tipo" aria-label="Tipo de pendência">
+      <option value="">Todos os tipos</option>
+    </select>
+    <select id="f-gravidade" aria-label="Gravidade">
+      <option value="">Todas as gravidades</option>
+      <option value="3">Só altas</option>
+      <option value="2">Altas e médias</option>
+    </select>
+    <select id="f-acs" aria-label="ACS"><option value="">Todos os ACS</option></select>
+    <select id="f-risco" aria-label="Risco"><option value="">Todos os riscos</option></select>
+  </div>
+
+  <main id="conteudo" class="conteudo"></main>
+
+  <dialog id="dlg"></dialog>
+  <dialog id="dlg2" class="pequeno"></dialog>
+  <div class="toast" id="toast"></div>
+
+
+  <script src="../lib/xlsx.mini.min.js"></script>
+  <script src="../comum.js"></script>
+  <script src="../pec-api.js"></script>
+  <script src="painel.js"></script>
+  <script src="dialogos.js"></script>
+  <script src="atualizacao.js"></script>
+</body>
+</html>

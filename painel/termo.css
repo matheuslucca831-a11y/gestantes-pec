@@ -1,0 +1,74 @@
+@page { size: A4 portrait; margin: 9mm 6mm 8mm 6mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #000; background: #e9edf2; }
+
+.barra-acoes { position: sticky; top: 0; z-index: 5; background: #6b2d8c; color: #fff; padding: 10px 18px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-family: "Segoe UI", Arial, sans-serif; font-size: 13.5px; }
+.barra-acoes label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.barra-acoes button { background: #fff; color: #6b2d8c; border: 0; border-radius: 8px; padding: 8px 18px; font-weight: 700; cursor: pointer; font-size: 14px; }
+.barra-acoes .aviso { color: #fde272; font-weight: 600; }
+
+/* folha A4 (198 mm úteis com as margens acima) */
+.folha { width: 198mm; min-height: 279mm; margin: 14px auto; background: #fff; padding: 0; box-shadow: 0 4px 18px rgba(0,0,0,.18); position: relative; }
+.folha + .folha { page-break-before: always; break-before: page; }
+
+/* ---------- termo de entrega ---------- */
+.termo { border: 1px solid #000; font-size: 11pt; }
+.cab { display: grid; grid-template-columns: 30mm 1fr 30mm; align-items: center; border-bottom: 1px solid #000; padding: 2mm 0; }
+.cab img { height: 17mm; justify-self: center; }
+.cab .txt { text-align: center; line-height: 1.25; }
+.cab .txt b { font-size: 11pt; }
+.cab .txt small { font-size: 8.5pt; display: block; }
+.faixa { background: #c0c0c0; text-align: center; font-weight: 700; font-family: Arial, sans-serif; font-size: 11.5pt; border-bottom: 1px solid #000; padding: .6mm 0; }
+.linha-campo { display: flex; gap: 2mm; padding: .8mm 1.5mm; border-bottom: 1px solid #000; font-family: Arial, sans-serif; font-size: 11.5pt; }
+.linha-campo .rot { white-space: nowrap; }
+.linha-campo .val { flex: 1; border-bottom: 1px solid #000; padding-left: 1.5mm; font-family: Calibri, Carlito, Arial, sans-serif; font-weight: 700; min-height: 5.6mm; }
+.dupla { display: grid; grid-template-columns: 58% 42%; border-bottom: 1px solid #000; }
+.dupla .linha-campo { border-bottom: 0; }
+.dupla .linha-campo + .linha-campo { border-left: 1px solid #000; }
+.bloco { border: 1px solid #000; margin-top: 2.2mm; }
+.bloco .faixa { border-bottom: 1px solid #000; }
+
+table.crit { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+table.crit td { border: 1px solid #000; padding: .6mm 1.2mm; vertical-align: middle; height: 9mm; }
+table.crit tr:first-child td { border-top: 0; }
+table.crit td:first-child { border-left: 0; }
+table.crit td:last-child { border-right: 0; }
+table.crit tr:last-child td { border-bottom: 0; }
+table.crit td.x { width: 8mm; text-align: center; font-weight: 700; font-size: 13pt; }
+
+.texto { padding: 1.2mm 3mm 1.5mm; text-align: center; font-size: 10.5pt; line-height: 1.3; }
+.texto p { margin: 0 0 1.6mm; }
+.texto .esq { text-align: left; }
+.preenchido { font-weight: 700; text-decoration: underline; }
+.lacuna { display: inline-block; border-bottom: 1px solid #000; min-width: 60mm; height: 4.2mm; vertical-align: bottom; }
+.lacuna.curta { min-width: 38mm; }
+.ass { display: grid; grid-template-columns: 52mm 1fr; gap: 6mm; align-items: end; margin: 4.5mm 6mm .5mm; font-size: 10.5pt; }
+.ass .data { text-align: center; white-space: nowrap; }
+.ass .linha { border-bottom: 1px solid #000; height: 5mm; }
+.ass .rot { text-align: center; font-size: 10pt; }
+
+.itens { display: grid; grid-template-columns: 1fr 1fr; font-size: 10.5pt; text-align: center; }
+.itens div { padding: 0; line-height: 1.32; }
+.itens .col + .col { border-left: 1px solid #000; }
+
+/* ---------- termo de uso de imagem ---------- */
+.imagem { font-family: "Times New Roman", Times, serif; padding: 4mm 10mm; min-height: 279mm; display: flex; flex-direction: column; }
+.imagem .cab { border: 0; grid-template-columns: 34mm 1fr 34mm; }
+.imagem .cab .txt b { font-size: 11pt; }
+.imagem .cab .txt small { color: #555; }
+.imagem .cab .txt .dir { color: #999; font-size: 8pt; font-weight: 700; margin-top: 4mm; display: block; }
+.imagem h1 { text-align: center; font-weight: 400; font-size: 14pt; margin: 14mm 0 8mm; }
+.imagem .corpo { font-size: 14pt; text-align: center; line-height: 1.45; margin: 0 6mm; }
+.imagem .corpo p { margin: 0 0 6mm; }
+.imagem .campo-final { text-align: center; font-size: 14pt; margin: 24mm 0 0; }
+.imagem .campo-final .linha { border-bottom: 1px solid #000; min-height: 8mm; font-weight: 700; padding: 0 2mm; display: flex; align-items: flex-end; justify-content: center; }
+.imagem .rodape { margin-top: auto; text-align: center; font-family: Arial, sans-serif; font-size: 7.5pt; line-height: 1.35; }
+
+@media print {
+  body { background: #fff; }
+  .barra-acoes { display: none; }
+  .folha { margin: 0; box-shadow: none; min-height: 0; }
+  .imagem { min-height: 276mm; }
+  .folha { break-inside: avoid; }
+}
